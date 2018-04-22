@@ -19,4 +19,4 @@
 ---
 * Git
 * Other
-  * [[MarkDown基本语法]]
+  * [[markdown基本语法]]
