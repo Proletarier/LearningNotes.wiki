@@ -1,5 +1,5 @@
 1-Language
 -----
-* java
+* JAVA
 * C#
-* php
+* PHP
