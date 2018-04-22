@@ -1,5 +1,22 @@
-1-Language
------
+1-Programming Language
+---
 * JAVA
 * C#
 * PHP
+* JavaScript
+
+2-OS
+---
+* Linux
+* Windows
+
+3-DataBase
+---
+* Oracle
+* Mysql
+
+4-Tools
+---
+* Git
+* Other
+  * [[MarkDown基本语法]]
