@@ -19,4 +19,4 @@
 ---
 * Git
 * Other
-  * [[markdown基本语法]]
+  * [[markdown基本语法]] _|_ [[nginx命令行参数]]
