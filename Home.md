@@ -18,5 +18,7 @@
 4-Tools
 ---
 * Git
+* Nginx
+  * [[Nginx命令行参数]]
 * Other
-  * [[markdown基本语法]] _|_ [[nginx命令行参数]]
+  * [[Markdown基本语法]] 
