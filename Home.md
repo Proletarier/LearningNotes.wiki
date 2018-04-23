@@ -19,6 +19,6 @@
 ---
 * Git
 * Nginx
-  * [[Nginx命令行参数]]
+  * [[运行和控制Nginx]]
 * Other
   * [[Markdown基本语法]] 
