@@ -12,13 +12,12 @@
 
 3-DataBase
 ---
-* Oracle
-* Mysql
+* [[Oracle]]
+* [[Mysql]]
 
 4-Tools
 ---
-* Git
-* Nginx
-  * [[运行和控制Nginx]]
+* [[Git]]
+* [[Nginx]] **|** [[运行和控制Nginx]]
 * Other
   * [[Markdown基本语法]] 
