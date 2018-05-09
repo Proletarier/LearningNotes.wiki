@@ -103,3 +103,15 @@
 ```
   git branch --set-upstream [this.name] origin/[long.name] 
 ```
+
+#### 标签管理
+* 创建标签
+```
+   git tag            查看所有标签
+   git tag [tagname]  查看标签信息
+
+   git tag  [tagname]              打一个新标签
+   git tag  [tagname]  [commit id] 打一个新标签
+   git tag -a [tagname] -m "blablabla..."  可以指定标签信息
+   
+```
