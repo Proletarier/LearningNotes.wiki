@@ -12,8 +12,7 @@
 
 3-DataBase
 ---
-* [[Oracle]]
-* [[Mysql]]
+* [[Oracle]] | [[Mysql]]
 
 4-Tools
 ---
