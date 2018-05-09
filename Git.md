@@ -2,11 +2,15 @@
 
 #### 文件操作与版本退回
 
-
 * 提交文件
 ``` 
    git add file      添加文件到暂存区
    git commit -m ''  提交文件到仓库
+```
+
+* 删除文件
+```
+  git rm file 
 ```
 
 * 撤销修改
@@ -36,4 +40,66 @@
 * 查看修改内容
 ```
   git diff
+```
+---
+#### 远程仓库
+
+* 关联本地仓库到远程仓库
+```
+  git remote add origin [https or git protocol]
+```
+
+* 把本地库内容推送到远程库
+```
+  git push -u origin [master] master 是本地分支
+```
+
+* 克隆一个本地库
+```
+  git clone [https or git protocol]
+```
+* 拉取
+```
+  git pull
+```
+
+---
+#### 分支管理
+
+* 创建与合并分支
+```
+   git branch   查看分支
+  
+   git branch  [name]    创建分支
+   git checkout [name]   切换分支
+
+   以上两条可以简写 :
+   git checkout -b [name]   
+
+   git merge  [name]     合并某分支到当前分支
+   git branch -d [name]  删除分支
+   git branch -D [name]  强行删除
+
+```
+
+* 分支管理策略
+```
+   git merge --no-ff -m "merge with no-ff" [name]   可以保留历史分支
+```
+
+* 修复bug时，我们会通过创建新的bug分支进行修复，然后合并，最后删除，当手头工作没有完成时 怎么办？
+```
+  git stash        先临时保存起来
+  git stash list   查看保存的临时内容
+
+  git stash apply  回复工作内容
+  git stash drop   删除工作内容
+  
+  以上两条也可以：
+  git stash pop 
+```
+
+* 本地分支和远程分支的链接关系创建
+```
+  git branch --set-upstream [this.name] origin/[long.name] 
 ```
