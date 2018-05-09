@@ -12,7 +12,7 @@
 
 3-DataBase
 ---
-* [[Oracle]] | [[Mysql]]
+* [[Oracle]] | [[Mysql|DB#MYSQL]]
 
 4-Tools
 ---
