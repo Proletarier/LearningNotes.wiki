@@ -8,7 +8,7 @@
 2-OS
 ---
 * Linux
-* Windows
+* [[Windows]] | [[win10自建热点|Windows#win10自建热点]] |
 
 3-DataBase
 ---
@@ -19,4 +19,4 @@
 * [[Git]]
 * [[Nginx]] **|** [[运行和控制Nginx]]
 * Other
-  * [[Markdown基本语法]] [[常用算法]] 
+  * [[Markdown基本语法]] **|** [[常用算法]] 
