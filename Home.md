@@ -1,6 +1,7 @@
 1-Programming Language
 ---
 * JAVA
+  * [[algorithm]] 
 * C#
 * PHP
 * JavaScript
@@ -19,4 +20,4 @@
 * [[Git]]
 * [[Nginx]] **|** [[运行和控制Nginx]]
 * Other
-  * [[Markdown基本语法]] **|** [[常用算法]] 
+  * [[Markdown基本语法]] **|** 
