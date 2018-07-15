@@ -1,7 +1,7 @@
 1-Programming Language
 ---
 * JAVA
-  * [[algorithm]] 
+  * [[algorithm]] | [[取范围内的随机值|algorithm#取范围内的随机值]]
 * C#
 * PHP
 * JavaScript
