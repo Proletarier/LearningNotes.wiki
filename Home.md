@@ -2,13 +2,9 @@
 ---
 * JAVA
   * [[algorithm]] | [[取范围内的随机值|algorithm#取范围内的随机值]]
-* C#
-* PHP
-* JavaScript
 
 2-OS
 ---
-* Linux
 * [[Windows]] | [[win10自建热点|Windows#win10自建热点]] |
 
 3-DataBase
