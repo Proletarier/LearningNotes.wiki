@@ -7,9 +7,9 @@
 ---
 * [[Windows]] | [[win10自建热点|Windows#win10自建热点]] |
 
-3-DataBase
+3-Mysql
 ---
-* [[Oracle|DB#Oracle]] | [[Mysql|DB#MYSQL]]
+* [[Mysql优化|Mysql优化]]
 
 4-Tools
 ---
