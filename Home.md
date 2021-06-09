@@ -9,7 +9,7 @@
 
 3-Mysql
 ---
-* [[Mysql优化|Mysql]] | 
+* [[Mysql优化|Mysql]] | [[MySQL环境|Mysql#1.MySQL环境]] | [[MySQL逻辑架构|Mysql#2.MySQL逻辑架构]]
 
 4-Tools
 ---
