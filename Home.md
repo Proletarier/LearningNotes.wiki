@@ -9,7 +9,7 @@
 
 3-Mysql
 ---
-* [[Mysql优化|Mysql优化]]
+* [[Mysql优化|Mysql]] | 
 
 4-Tools
 ---
