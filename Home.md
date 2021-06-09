@@ -7,9 +7,10 @@
 ---
 * [[Windows]] | [[win10自建热点|Windows#win10自建热点]] |
 
-3-Mysql
+3-DataBases
 ---
-* [[Mysql优化|Mysql]] | [[环境配置|Mysql#environment]] | [[逻辑架构|Mysql#framework]]
+* Mysql
+  * [[Mysql优化|Mysql]] | [[环境配置|Mysql#environment]] | [[逻辑架构|Mysql#framework]]
 
 4-Tools
 ---
