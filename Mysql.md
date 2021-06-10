@@ -495,9 +495,9 @@ possible_keys: NULL
 1 row in set, 1 warning (0.00 sec)
 ```
 
-# 9.索引分析
+# <a name='analyse'>8.索引分析 </a>
 
-## 9.1.单表索引分析
+## 8.1.单表索引分析
 
 > 数据准备
 
@@ -588,7 +588,7 @@ CREATE INDEX idx_article_cv ON article(category_id,views);
 
 ![explain](https://img-blog.csdnimg.cn/20200803140951803.png)
 
-## 9.2.两表索引分析
+## 8.2.两表索引分析
 
 > 数据准备
 
@@ -645,7 +645,7 @@ CREATE INDEX idx_class_card ON class(card);
 
 **由此可见，左连接将索引创建在右表上更合适，右连接将索引创建在左表上更合适。**
 
-## 9.3.三张表索引分析
+## 8.3.三张表索引分析
 
 > 数据准备
 
@@ -680,7 +680,7 @@ CREATE INDEX idx_phone_card ON phone(card);
 
 ![explain](https://img-blog.csdnimg.cn/20200803161013880.png)
 
-## 9.4.结论
+## 8.4.结论
 
 `JOIN`语句的优化：
 
@@ -689,7 +689,7 @@ CREATE INDEX idx_phone_card ON phone(card);
 - 保证`JOIN`语句中被驱动表上`JOIN`条件字段已经被索引。
 - 当无法保证被驱动表的`JOIN`条件字段被索引且内存资源充足的前提下，不要太吝惜`Join Buffer` 的设置。
 
-# 10.索引失效
+# <a name='failure'>9.索引失效</a>
 
 > 数据准备
 
@@ -710,7 +710,7 @@ INSERT INTO `staffs`(`name`,`age`,`pos`) VALUES('李四', 21, 'dev');
 CREATE INDEX idx_staffs_name_age_pos ON `staffs`(`name`,`age`,`pos`);
 ```
 
-## 10.1.索引失效的情况
+## 9.1.索引失效的情况
 
 - 全值匹配我最爱。
 - 最佳左前缀法则。
@@ -723,7 +723,7 @@ CREATE INDEX idx_staffs_name_age_pos ON `staffs`(`name`,`age`,`pos`);
 - 字符串不加单引号索引失效。
 - 少用`or`，用它来连接时会索引失效。
 
-## 10.2.最佳左前缀法则
+## 9.2.最佳左前缀法则
 
 > 案例
 
@@ -757,7 +757,7 @@ EXPLAIN SELECT * FROM `staffs` WHERE `name` = 'Ringo' AND `pos` = 'manager';
 
 
 
-## 10.3.索引列上不计算
+## 9.3.索引列上不计算
 
 > 案例
 
@@ -797,7 +797,7 @@ mysql> SELECT * FROM `staffs` WHERE LEFT(`name`, 5) = 'Ringo';
 
 
 
-## 10.4.范围之后全失效
+## 9.4.范围之后全失效
 
 > 案例
 
@@ -822,7 +822,7 @@ EXPLAIN SELECT * FROM `staffs` WHERE `name` = '张三' AND `age` > 18 AND `pos` 
 
 
 
-## 10.5.覆盖索引尽量用
+## 9.5.覆盖索引尽量用
 
 在写SQL的不要使用`SELECT *`，用什么字段就查询什么字段。
 
@@ -842,7 +842,7 @@ EXPLAIN SELECT `name`, `age`, `pos` FROM `staffs` WHERE `name` = 'Ringo' AND `ag
 
 
 
-## 10.6.不等有时会失效
+## 9.6.不等有时会失效
 
 ```sql
 /* 会使用到覆盖索引 */
@@ -854,7 +854,7 @@ EXPLAIN SELECT * FROM `staffs` WHERE `name` != 'Ringo';
 
 
 
-## 10.7.like百分加右边
+## 9.7.like百分加右边
 
 ```sql
 /* 索引失效 全表扫描 */
@@ -908,7 +908,7 @@ EXPLAIN SELECT `name`, `age`, `pos`, `add_time` FROM `staffs` WHERE `name` LIKE 
 
 **口诀：覆盖索引保两边。**
 
-## 10.8.字符要加单引号
+## 9.8.字符要加单引号
 
 ```sql
 /* 使用到了覆盖索引 */
@@ -929,7 +929,7 @@ EXPLAIN SELECT * FROM `staffs` WHERE `name` = 2000;
 
 
 
-## 10.9.索引相关题目
+## 9.9.索引相关题目
 
 **假设index(a,b,c)**
 
@@ -948,7 +948,7 @@ EXPLAIN SELECT * FROM `staffs` WHERE `name` = 2000;
 
 
 
-## 10.10.面试题分析
+## 9.10.面试题分析
 
 > 数据准备
 
@@ -1041,7 +1041,7 @@ EXPLAIN SELECT * FROM `test03` WHERE `c1` = 'a1' AND `c4` = 'a4' GROUP BY `c3`,`
 
 
 
-## 10.11.总结
+## 9.11.总结
 
 索引优化的一般性建议：
 
@@ -1068,7 +1068,7 @@ EXPLAIN SELECT * FROM `test03` WHERE `c1` = 'a1' AND `c4` = 'a4' GROUP BY `c3`,`
 
 
 
-# 11.分析慢SQL的步骤
+# 10.分析慢SQL的步骤
 
 分析：
 
