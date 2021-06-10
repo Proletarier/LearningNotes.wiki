@@ -130,7 +130,7 @@ SELECT <select_list> FROM TableA A RIGHT JOIN TableB B ON A.Key = B.Key WHERE A.
 
 # <a name='index'>6.索引</a>
 
-## 7.1.索引简介
+## 6.1.索引简介
 
 > 索引是什么？
 
@@ -177,7 +177,7 @@ overlay          40G   16G   23G  41%
 - 虽然索引大大提高了查询速度，但是同时会降低表的更新速度，例如对表频繁的进行`INSERT`、`UPDATE`和`DELETE`。因为更新表的时候，MySQL不仅要保存数据，还要保存一下索引文件每次更新添加的索引列的字段，都会调整因为更新所带来的键值变化后的索引信息。
 - 索引只是提高效率的一个因素，如果MySQL有大数据量的表，就需要花时间研究建立最优秀的索引。
 
-## 7.2.MySQL索引分类
+## 6.2.MySQL索引分类
 
 索引分类：
 
@@ -220,7 +220,7 @@ ALTER TABLE tabName ADD INDEX indexName(column_list);
 ALTER TABLE tabName ADD FULLTEXT indexName(column_list);
 ```
 
-## 7.3MySQL索引数据结构
+## 6.3MySQL索引数据结构
 
 索引数据结构：
 
@@ -235,7 +235,7 @@ ALTER TABLE tabName ADD FULLTEXT indexName(column_list);
 
 ![BTree](https://img-blog.csdnimg.cn/20200801233134931.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L1JyaW5nb18=,size_16,color_FFFFFF,t_70)
 
-## 7.4.哪些情况需要建索引
+## 6.4.哪些情况需要建索引
 
 - 主键自动建立主键索引（唯一 + 非空）。
 - 频繁作为查询条件的字段应该创建索引。
@@ -245,7 +245,7 @@ ALTER TABLE tabName ADD FULLTEXT indexName(column_list);
 
 
 
-## 7.5.那些情况不要建索引
+## 6.5.那些情况不要建索引
 
 - 记录太少的表。
 - 经常增删改的表。
@@ -254,9 +254,9 @@ ALTER TABLE tabName ADD FULLTEXT indexName(column_list);
 - Where条件里用不到的字段不创建索引。
 - 假如一个表有10万行记录，有一个字段A只有true和false两种值，并且每个值的分布概率大约为50%，那么对A字段建索引一般不会提高数据库的查询速度。索引的选择性是指索引列中不同值的数目与表中记录数的比。如果一个表中有2000条记录，表索引列有1980个不同的值，那么这个索引的选择性就是1980/2000=0.99。一个索引的选择性越接近于1，这个索引的效率就越高。
 
-# <a name='EXPLAIN'>EXPLAIN </a>
+# <a name='EXPLAIN'>7.EXPLAIN </a>
 
-## 8.1.EXPLAIN简介
+## 7.1.EXPLAIN简介
 
 > EXPLAIN是什么？
 
@@ -295,7 +295,7 @@ possible_keys: NULL
 - `ref`：表之间的引用。
 - `rows`：每张表有多少行被优化器查询。
 
-## 8.2.EXPLAIN字段
+## 7.2.EXPLAIN字段
 
 > id
 
