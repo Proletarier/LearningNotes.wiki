@@ -1,193 +1,5 @@
 ## 学习内容来自 [尚硅谷MySQL数据库高级，mysql优化，数据库优化 ](https://www.bilibili.com/video/BV1KW411u7vy)
  
-# <a name="environment">1.MySQL环境 </a>
-
-## 1.1.环境安装
-
-```shell
-# 查看Linux服务器上是否安装过MySQL
-rpm -qa | grep -i mysql # 查询出所有mysql依赖包
-
-# 1、拉取镜像
-docker pull mysql:5.7
-
-# 2、创建实例并启动
-docker run -p 3306:3306 --name mysql \
--v /root/mysql/log:/var/log/mysql \
--v /root/mysql/data:/var/lib/mysql \
--v /root/mysql/conf:/etc/mysql \
--e MYSQL_ROOT_PASSWORD=333 \
--d mysql:5.7
-
-# 3、mysql配置 /root/mysql/conf/my.conf
-[client]
-#mysqlde utf8字符集默认为3位的，不支持emoji表情及部分不常见的汉字，故推荐使用utf8mb4
-default-character-set=utf8
-
-[mysql]
-default-character-set=utf8
-
-[mysqld]
-#设置client连接mysql时的字符集,防止乱码
-init_connect='SET collation_connection = utf8_general_ci'
-init_connect='SET NAMES utf8'
-
-#数据库默认字符集
-character-set-server=utf8
-
-#数据库字符集对应一些排序等规则，注意要和character-set-server对应
-collation-server=utf8_general_ci
-
-# 跳过mysql程序起动时的字符参数设置 ，使用服务器端字符集设置
-skip-character-set-client-handshake
-
-# 禁止MySQL对外部连接进行DNS解析，使用这一选项可以消除MySQL进行DNS解析的时间。但需要注意，如果开启该选项，则所有远程主机连接授权都要使用IP地址方式，否则MySQL将无法正常处理连接请求！
-skip-name-resolve
-
-# 4、重启mysql容器
-docker restart mysql
-
-# 5、进入到mysql容器
-docker exec -it mysql /bin/bash
-
-# 6、查看修改的配置文件
-cat /etc/mysql/my.conf
-```
-
-## 1.2.安装位置
-
-`Docker`容器就是一个小型的`Linux`环境，进入到`MySQL`容器中。
-
-```shell
-docker exec -it mysql /bin/bash
-```
-
-`Linux`环境下`MySQL`的安装目录。
-
-| 路径                | 解释                     |
-| ------------------- | ------------------------ |
-| `/var/lib/mysql`    | MySQL数据库文件存放位置  |
-| `/usr/share/mysql`  | 错误消息和字符集文件配置 |
-| `/usr/bin`          | 客户端程序和脚本         |
-| `/etc/init.d/mysql` | 启停脚本相关             |
-
-## 1.3.修改字符集
-
-```shell
-# 1、进入到mysql数据库并查看字符集
-# show variables like 'character%';
-# show variables like '%char%';
-
-mysql> show variables like 'character%';
-+--------------------------+----------------------------+
-| Variable_name            | Value                      |
-+--------------------------+----------------------------+
-| character_set_client     | utf8                       |
-| character_set_connection | utf8                       |
-| character_set_database   | utf8                       |
-| character_set_filesystem | binary                     |
-| character_set_results    | utf8                       |
-| character_set_server     | utf8                       |
-| character_set_system     | utf8                       |
-| character_sets_dir       | /usr/share/mysql/charsets/ |
-+--------------------------+----------------------------+
-8 rows in set (0.00 sec)
-
-mysql> show variables like '%char%';
-+--------------------------+----------------------------+
-| Variable_name            | Value                      |
-+--------------------------+----------------------------+
-| character_set_client     | utf8                       |
-| character_set_connection | utf8                       |
-| character_set_database   | utf8                       |
-| character_set_filesystem | binary                     |
-| character_set_results    | utf8                       |
-| character_set_server     | utf8                       |
-| character_set_system     | utf8                       |
-| character_sets_dir       | /usr/share/mysql/charsets/ |
-+--------------------------+----------------------------+
-8 rows in set (0.01 sec)
-```
-
-
-
-`MySQL5.7`配置文件位置是`/etc/my.cnf`或者`/etc/mysql/my.cnf`，如果字符集不是`utf-8`直接进入配置文件修改即可。
-
-```shell
-[client]
-default-character-set=utf8
-
-[mysql]
-default-character-set=utf8
-
-[mysqld]
-# 设置client连接mysql时的字符集,防止乱码
-init_connect='SET NAMES utf8'
-init_connect='SET collation_connection = utf8_general_ci'
-
-# 数据库默认字符集
-character-set-server=utf8
-
-#数据库字符集对应一些排序等规则，注意要和character-set-server对应
-collation-server=utf8_general_ci
-
-# 跳过mysql程序起动时的字符参数设置 ，使用服务器端字符集设置
-skip-character-set-client-handshake
-
-# 禁止MySQL对外部连接进行DNS解析，使用这一选项可以消除MySQL进行DNS解析的时间。但需要注意，如果开启该选项，则所有远程主机连接授权都要使用IP地址方式，否则MySQL将无法正常处理连接请求！
-skip-name-resolve
-```
-
-**注意：安装`MySQL`完毕之后，第一件事就是修改字符集编码。**
-
-## 1.4.配置文件
-
-**`MySQL`配置文件讲解：https://www.cnblogs.com/gaoyuechen/p/10273102.html**
-
-1、二进制日志`log-bin`：主从复制。
-
-```shell
-# my,cnf
-# 开启mysql binlog功能
-log-bin=mysql-bin
-```
-
-2、错误日志`log-error`：默认是关闭的，记录严重的警告和错误信息，每次启动和关闭的详细信息等。
-
-```shell
-# my,cnf
-# 数据库错误日志文件
-log-error = error.log
-```
-
-3、查询日志`log`：默认关闭，记录查询的`sql`语句，如果开启会降低`MySQL`整体的性能，因为记录日志需要消耗系统资源。
-
-```shell
-# my,cnf
-# 慢查询sql日志设置
-slow_query_log = 1
-slow_query_log_file = slow.log
-```
-
-4、数据文件。
-
-- `frm文件`：存放表结构。
-- `myd`文件：存放表数据。
-- `myi`文件：存放表索引。
-
-```shell
-# mysql5.7 使用.frm文件来存储表结构
-# 使用 .ibd文件来存储表索引和表数据
--rw-r-----  1 mysql mysql   8988 Jun 25 09:31 pms_category.frm
--rw-r-----  1 mysql mysql 245760 Jul 21 10:01 pms_category.ibd
-```
-
-`MySQL5.7`的`Innodb`存储引擎可将所有数据存放于`ibdata*`的共享表空间，也可将每张表存放于独立的`.ibd`文件的独立表空间。
-共享表空间以及独立表空间都是针对数据的存储方式而言的。
-
-- 共享表空间: 某一个数据库的所有的表数据，索引文件全部放在一个文件中，默认这个共享表空间的文件路径在`data`目录下。 默认的文件名为`:ibdata1` 初始化为`10M`。
-- 独立表空间: 每一个表都将会生成以独立的文件方式来进行存储，每一个表都有一个`.frm`表描述文件，还有一个`.ibd`文件。 其中这个文件包括了单独一个表的数据内容以及索引内容，默认情况下它的存储位置也是在表的位置之中。在配置文件`my.cnf`中设置： `innodb_file_per_table`。
-
 #  <a name="framework">1.逻辑架构 </a>
 
 ![MySQL逻辑架构](https://img-blog.csdn.net/20180831173911997?watermark/2/text/aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3pfcnlhbg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70)
@@ -221,7 +33,7 @@ MySQL数据库和其他数据库相比，MySQL有点与众不同，主要体现�
 - 引擎层：存储引擎层，存储引擎真正的负责了MySQL中数据的存储和提取，服务器通过API与存储引擎进行通信。不同的存储引擎具有的功能不同，这样我们可以根据自己的实际需要进行选取。
 - 存储层：数据存储层，主要是将数据存储在运行于裸设备的文件系统之上，并完成与存储引擎的交互。
 
-# 3.存储引擎
+# <a name="engine">2.存储引擎</a>
 
 `show engines;`命令查看MySQL5.7支持的存储引擎。
 
@@ -255,14 +67,14 @@ mysql> show variables like 'default_storage_engine%';
 | 关注点   |                            性能                            |                             事务                             |
 | 默认安装 |                             Y                              |                              Y                               |
 
-# 4.SQL性能下降的原因
+# <a name='cause'>3.SQL性能下降的原因</a>
 
 - 查询语句写的差。
 - 索引失效：索引建了，但是没有用上。
 - 关联 查询太多`join`（设计缺陷或者不得已的需求）。
 - 服务器调优以及各个参数的设置（缓冲、线程数等）。
 
-# 5.SQL执行顺序
+# <a name='case'>4.SQL执行顺序 </a>
 
 ```shell
 select              # 5
@@ -281,7 +93,7 @@ limit               # 7
 	[offset]
 ```
 
-# 6.七种JOIN理论
+# <a name='join'>5.七种JOIN理论 </a>
 
 ![七种JOIN理论](https://img-blog.csdnimg.cn/20200801212011559.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L1JyaW5nb18=,size_16,color_FFFFFF,t_70)
 
@@ -316,7 +128,7 @@ UNION
 SELECT <select_list> FROM TableA A RIGHT JOIN TableB B ON A.Key = B.Key WHERE A.Key IS NULL;
 ```
 
-# 7.索引
+# <a name='index'>6.索引</a>
 
 ## 7.1.索引简介
 
@@ -442,7 +254,7 @@ ALTER TABLE tabName ADD FULLTEXT indexName(column_list);
 - Where条件里用不到的字段不创建索引。
 - 假如一个表有10万行记录，有一个字段A只有true和false两种值，并且每个值的分布概率大约为50%，那么对A字段建索引一般不会提高数据库的查询速度。索引的选择性是指索引列中不同值的数目与表中记录数的比。如果一个表中有2000条记录，表索引列有1980个不同的值，那么这个索引的选择性就是1980/2000=0.99。一个索引的选择性越接近于1，这个索引的效率就越高。
 
-# 8.性能分析
+# <a name='EXPLAIN'>EXPLAIN </a>
 
 ## 8.1.EXPLAIN简介
 
