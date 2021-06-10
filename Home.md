@@ -1,7 +1,7 @@
 1-Programming Language
 ---
 * JAVA
-  * [[algorithm]] | [[取范围内的随机值|algorithm#取范围内的随机值]]
+  * [[常用代码段]] **|** [[取范围内的随机值|常用代码段#取范围内的随机值]]
 
 2-OS
 ---
