@@ -10,7 +10,7 @@
 3-DataBase
 ---
 * Mysql
-  * [[Mysql优化|Mysql]] | [[逻辑架构|Mysql#framework]] | [[存储引擎|Mysql#engine]] | [[SQL性能下级的原因|Mysql#cause]] | [[SQL执行顺序|Mysql#case]] | [[七种JOIN理论|Mysql#join]] | [[索引|Mysql#index]] | [[EXPLAIN|Mysql#EXPLAIN]]
+  * [[Mysql优化|Mysql]] | [[逻辑架构|Mysql#framework]] | [[存储引擎|Mysql#engine]] | [[SQL性能下级的原因|Mysql#cause]] | [[SQL执行顺序|Mysql#case]] | [[七种JOIN理论|Mysql#join]] | [[索引|Mysql#index]] | [[EXPLAIN|Mysql#EXPLAIN]] | [[索引分析|Mysql#analyse]] | [[索引失效|Mysql#failure]]
 
 4-Tools
 ---
