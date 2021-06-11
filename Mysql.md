@@ -1068,7 +1068,7 @@ EXPLAIN SELECT * FROM `test03` WHERE `c1` = 'a1' AND `c4` = 'a4' GROUP BY `c3`,`
 
 
 
-# 10.分析慢SQL的步骤
+# <a name='procedure'>10.分析慢SQL的步骤</a>
 
 分析：
 
@@ -1096,9 +1096,9 @@ EXPLAIN SELECT * FROM `test03` WHERE `c1` = 'a1' AND `c4` = 'a4' GROUP BY `c3`,`
 
 
 
-# 12.查询优化
+# <a name='optimize'>11.查询优化</a>
 
-## 12.1.小表驱动大表
+## 11.1.小表驱动大表
 
 > 优化原则：对于MySQL数据库而言，永远都是小表驱动大表。
 
@@ -1147,7 +1147,7 @@ SELECT * FROM `A` WHERE EXISTS (SELECT 1 FROM `B` WHERE `B`.id = `A`.id);
 
 
 
-## 12.2.ORDER BY优化
+## 11.2.ORDER BY优化
 
 > 数据准备
 
@@ -1241,7 +1241,7 @@ MySQL支持两种方式的排序，`FileSort`和`Index`，`Index`的效率高，
 - 尝试提高`sort_buffer_size`：不管使用哪种算法，提高这个参数都会提高效率，当然，要根据系统的能力去提高，因为这个参数是针对每个进程的。
 - 尝试提高`max_length_for_sort_data`：提高这个参数，会增加用单路排序算法的概率。但是如果设置的太高，数据总容量`sort_buffer_size`的概率就增大，明显症状是高的磁盘IO活动和低的处理器使用率。
 
-## 12.3.GORUP BY优化
+## 11.3.GORUP BY优化
 
 - `GROUP BY`实质是先排序后进行分组，遵照索引建的最佳左前缀。
 
@@ -1251,7 +1251,7 @@ MySQL支持两种方式的排序，`FileSort`和`Index`，`Index`的效率高，
 
 
 
-## 12.4.总结
+## 11.4.总结
 
 **为排序使用索引**
 
@@ -1281,9 +1281,9 @@ WHERE a = const ORDER BY a, d;   /* d字段不是索引的一部分 */
 WHERE a IN (...) ORDER BY b, c;  /* 对于排序来说，多个相等条件(a=1 or a=2)也是范围查询 */
 ```
 
-# 13.慢查询日志
+# <a name='slow-log'>12.慢查询日志</a>
 
-## 13.1.基本介绍
+## 12.1.基本介绍
 
 > 慢查询日志是什么？
 
@@ -1377,7 +1377,7 @@ mysql> SHOW GLOBAL STATUS LIKE '%Slow_queries%';
 1 row in set (0.00 sec)
 ```
 
-## 13.2.日志分析工具
+## 12.2.日志分析工具
 
 日志分析工具`mysqldumpslow`：在生产环境中，如果要手工分析日志，查找、分析SQL，显然是个体力活，MySQL提供了日志分析工具`mysqldumpslow`。
 
@@ -1426,7 +1426,7 @@ mysqldumpslow -s t -t 10 -g "left join" /var/lib/mysql/slow.log
 mysqldumpslow -s r -t 10 /var/lib/mysql/slow.log | more
 ```
 
-# 14.批量插入数据脚本
+# 13.批量插入数据脚本
 
 ## 14.1.环境准备
 
@@ -1483,7 +1483,7 @@ Query OK, 0 rows affected (0.00 sec)
 log_bin_trust_function_creators=ON
 ```
 
-## 14.2.创建函数
+## 13.2.创建函数
 
 ```mysql
 # 1、函数：随机产生字符串
@@ -1510,7 +1510,7 @@ BEGIN
 END $$
 ```
 
-## 14.3.创建存储过程
+## 13.3.创建存储过程
 
 ```mysql
 # 1、函数：向dept表批量插入
@@ -1542,7 +1542,7 @@ DECLARE i INT DEFAULT 0;
 END $$
 ```
 
-## 14.4.调用存储过程
+## 13.4.调用存储过程
 
 ```mysql
 # 1、调用存储过程向dept表插入10个部门。
@@ -1554,7 +1554,7 @@ DELIMITER ;
 CALL insert_emp(100001,500000);
 ```
 
-# 15.Show Profile
+# <a name='show-profile'>14.Show Profile</a>
 
 > Show Profile是什么？
 
@@ -1662,14 +1662,14 @@ mysql> SHOW PROFILE cpu,block io FOR QUERY 3;
 - `Copying to tmp table on disk`：把内存中的临时表复制到磁盘，危险！！！
 - `locked`：死锁。
 
-# 16.表锁(偏读)
+# <a name='table-lock'> 15.表锁(偏读)</a>
 
 **表锁特点：**
 
 - 表锁偏向`MyISAM`存储引擎，开销小，加锁快，无死锁，锁定粒度大，发生锁冲突的概率最高，并发度最低。
 
 
-## 16.1.环境准备
+## 15.1.环境准备
 
 ```mysql
 # 1、创建表
@@ -1685,7 +1685,7 @@ INSERT INTO `mylock`(`name`) VALUES('WangWu');
 INSERT INTO `mylock`(`name`) VALUES('ZhaoLiu');
 ```
 
-## 16.2.锁表的命令
+## 15.2.锁表的命令
 
 > 1、查看数据库表锁的命令。
 
@@ -1726,7 +1726,7 @@ mysql> SHOW OPEN TABLES;
 +--------------------+------------------------------------------------------+--------+-------------+
 ```
 
-## 16.3.读锁案例
+## 15.3.读锁案例
 
 > 1、打开两个会话，`SESSION1`为`mylock`表添加读锁。
 
@@ -1798,7 +1798,7 @@ mysql> SELECT * FROM `book`;
 
 
 
-## 16.4.写锁案例
+## 15.4.写锁案例
 
 > 1、打开两个会话，`SESSION1`为`mylock`表添加写锁。
 
@@ -1861,7 +1861,7 @@ mysql> SELECT * FROM `book`;
 24 rows in set (0.00 sec)
 ```
 
-## 16.5.案例结论
+## 15.5.案例结论
 
 **`MyISAM`引擎在执行查询语句`SELECT`之前，会自动给涉及到的所有表加读锁，在执行增删改之前，会自动给涉及的表加写锁。**
 
@@ -1876,7 +1876,7 @@ MySQL的表级锁有两种模式：
 - 対`MyISAM`表的读操作（加读锁），不会阻塞其他线程対同一表的读操作，但是会阻塞其他线程対同一表的写操作。只有当读锁释放之后，才会执行其他线程的写操作。
 - 対`MyISAM`表的写操作（加写锁），会阻塞其他线程対同一表的读和写操作，只有当写锁释放之后，才会执行其他线程的读写操作。
 
-## 16.6.表锁分析
+## 15.6.表锁分析
 
 ```shell
 mysql> SHOW STATUS LIKE 'table%';
@@ -1900,7 +1900,7 @@ mysql> SHOW STATUS LIKE 'table%';
 
 **此外，`MyISAM`的读写锁调度是写优先，这也是`MyISAM`不适合作为主表的引擎。因为写锁后，其他线程不能进行任何操作，大量的写操作会使查询很难得到锁，从而造成永远阻塞。**
 
-# 17.行锁(偏写)
+# <a name='line-lock'>16.行锁(偏写)</a>
 
 **行锁特点：**
 
@@ -1915,7 +1915,7 @@ mysql> SHOW STATUS LIKE 'table%';
 - `Isolation [ˌaɪsəˈleɪʃn]`。
 - `Durability [ˌdjʊərəˈbɪlɪti] `。
 
-## 17.1.环境准备
+## 16.1.环境准备
 
 ```mysql
 # 建表语句
@@ -1939,7 +1939,7 @@ CREATE INDEX idx_test_a ON `test_innodb_lock`(a);
 CREATE INDEX idx_test_b ON `test_innodb_lock`(b);
 ```
 
-## 17.2.行锁案例
+## 16.2.行锁案例
 
 > 1、开启手动提交
 
@@ -2026,7 +2026,7 @@ Query OK, 1 row affected (0.00 sec)
 Rows matched: 1  Changed: 1  Warnings: 0
 ```
 
-## 17.3.索引失效行锁变表锁
+## 16.3.索引失效行锁变表锁
 
 ```shell
 # SESSION1 执行SQL语句，没有执行commit。
@@ -2041,7 +2041,7 @@ mysql> UPDATE `test_innodb_lock` SET `b` = '1314' WHERE `a` = 1;
 ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction
 ```
 
-## 17.4.间隙锁的危害
+## 16.4.间隙锁的危害
 
 > 什么是间隙锁？
 
@@ -2055,7 +2055,7 @@ ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction
 
 间隙锁有一个比较致命的缺点，就是**当锁定一个范围的键值后，即使某些不存在的键值也会被无辜的锁定，而造成在锁定的时候无法插入锁定键值范围内的任何数据。**在某些场景下这可能会対性能造成很大的危害。
 
-## 17.5.如何锁定一行
+## 16.5.如何锁定一行
 
 ![锁定一行](https://img-blog.csdnimg.cn/2020080616050355.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L1JyaW5nb18=,size_16,color_FFFFFF,t_70)
 
@@ -2071,7 +2071,7 @@ mysql InnoDB引擎默认的修改数据语句，update,delete,insert都会自动
 
 
 
-##  17.6.案例结论
+##  16.6.案例结论
 
 `InnoDB`存储引擎由于实现了行级锁定，虽然在锁定机制的实现方面所带来的性能损耗可能比表级锁定会要更高一些，但是在整体并发处理能力方面要远远优于`MyISAM`的表级锁定的。当系统并发量较高的时候，`InnoDB`的整体性能和`MyISAM`相比就会有比较明显的优势了。
 
@@ -2103,9 +2103,9 @@ mysql> SHOW STATUS LIKE 'innodb_row_lock%';
 
 尤其是当等待次数很高，而且每次等待时长也不小的时候，我们就需要分析系统中为什么会有如此多的等待，然后根据分析结果着手制定优化策略。
 
-# 18.主从复制
+# <a name='master-slave'> 17.主从复制 </a>
 
-## 18.1.复制基本原理
+## 17.1.复制基本原理
 
 ![主从复制](https://img-blog.csdnimg.cn/20200806170415401.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L1JyaW5nb18=,size_16,color_FFFFFF,t_70)
 
@@ -2115,13 +2115,13 @@ MySQL复制过程分为三步：
 - Slave将Master的`Binary Log Events`拷贝到它的中继日志(Replay  Log);
 - Slave重做中继日志中的事件，将改变应用到自己的数据库中。MySQL复制是异步且串行化的。
 
-## 18.2.复制基本原则
+## 17.2.复制基本原则
 
 - 每个Slave只有一个Master。
 - 每个Slave只能有一个唯一的服务器ID。
 - 每个Master可以有多个Salve。
 
-## 18.3.一主一从配置
+## 17.3.一主一从配置
 
 > 1、基本要求：Master和Slave的MySQL服务器版本一致且后台以服务运行。
 
